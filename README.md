@@ -23,8 +23,9 @@ npm run build
 - Transcription — local file name preview, demo timer, and a static sample result
 - AI Models — Faster-Whisper catalogue cards, default selection, and session-only configuration
 - Language management — searchable catalogue with availability filters and enable switches
+- Translation settings — default languages, display toggles, and a static side-by-side preview
 
-Further sections (translation, queue, monitoring, API, privacy, settings) share this shell. There is no transcript history page.
+Further sections (queue, monitoring, API, privacy, settings) share this shell. There is no transcript history page.
 
 ## Phase 2 notes
 
