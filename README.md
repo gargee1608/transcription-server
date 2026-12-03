@@ -1,3 +1,36 @@
-# New repo
+# Canberra Transcription Server
 
-This repo was created by a Cursor cloud agent.
+Phase 1 interface for an enterprise transcription console. The app is frontend only: every figure, job, and passage is sample data held in the browser. No model is loaded, no audio is uploaded, and no transcript is stored.
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server listens on [http://localhost:43117](http://localhost:43117).
+
+```bash
+npm run build
+```
+
+`npm run build` typechecks with `tsc -b` and writes a production bundle to `dist/`.
+
+## Pages
+
+- Dashboard — sample counters, host status, charts, and the current queue window
+
+Further sections (transcription, models, languages, translation, queue, monitoring, API, privacy, settings) share this shell. There is no transcript history page.
+
+## Phase 2 notes
+
+Transcription is not implemented. Pages read and write in-memory sample data only.
+
+Swap points when a Faster-Whisper service exists:
+
+- `src/data/sampleData.ts` — static catalogues (models, languages, queue, telemetry, passages).
+- `src/services/transcriptionService.ts` — `runDemoTranscription()` is the only call the Transcription screen will make. Replace it with a client that posts audio and returns the same `TranscriptionResult` shape.
+- `src/state/DemoStore.tsx` — session state for toggles, settings, and the sample queue. A later API can hydrate this store; pages should not need to change.
+
+Do not add a transcript history view. Audio and generated text are processed temporarily and are not permanently stored.
