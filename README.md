@@ -26,8 +26,9 @@ npm run build
 - Translation settings — default languages, display toggles, and a static side-by-side preview
 - Processing queue — filterable sample jobs with view, retry, and cancel
 - Server monitoring — sample gauges, time series, and a health checklist
+- API management — planned endpoint, sample key, limits, and documentation snippets
 
-Further sections (API, privacy, settings) share this shell. There is no transcript history page.
+Further sections (privacy, settings) share this shell. There is no transcript history page.
 
 ## Phase 2 notes
 
