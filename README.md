@@ -27,8 +27,9 @@ npm run build
 - Processing queue — filterable sample jobs with view, retry, and cancel
 - Server monitoring — sample gauges, time series, and a health checklist
 - API management — planned endpoint, sample key, limits, and documentation snippets
+- Privacy and security — no-storage policy and session-only switches
 
-Further sections (privacy, settings) share this shell. There is no transcript history page.
+Settings is the remaining section. There is no transcript history page.
 
 ## Phase 2 notes
 
