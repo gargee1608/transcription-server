@@ -28,8 +28,9 @@ npm run build
 - Server monitoring — sample gauges, time series, and a health checklist
 - API management — planned endpoint, sample key, limits, and documentation snippets
 - Privacy and security — no-storage policy and session-only switches
+- Settings — server identity, defaults, processing preferences, and save / reset
 
-Settings is the remaining section. There is no transcript history page.
+There is no transcript history page.
 
 ## Phase 2 notes
 

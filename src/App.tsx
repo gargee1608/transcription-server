@@ -5,6 +5,7 @@ import { DashboardPage } from './pages/DashboardPage.tsx'
 import { LanguagesPage } from './pages/LanguagesPage.tsx'
 import { ApiPage } from './pages/ApiPage.tsx'
 import { PrivacyPage } from './pages/PrivacyPage.tsx'
+import { SettingsPage } from './pages/SettingsPage.tsx'
 import { MonitoringPage } from './pages/MonitoringPage.tsx'
 import { QueuePage } from './pages/QueuePage.tsx'
 import { TranslationPage } from './pages/TranslationPage.tsx'
@@ -28,6 +29,7 @@ export default function App() {
               <Route path="monitoring" element={<MonitoringPage />} />
               <Route path="api" element={<ApiPage />} />
               <Route path="privacy" element={<PrivacyPage />} />
+              <Route path="settings" element={<SettingsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
