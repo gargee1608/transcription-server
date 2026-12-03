@@ -20,8 +20,9 @@ npm run build
 ## Pages
 
 - Dashboard — sample counters, host status, charts, and the current queue window
+- Transcription — local file name preview, demo timer, and a static sample result
 
-Further sections (transcription, models, languages, translation, queue, monitoring, API, privacy, settings) share this shell. There is no transcript history page.
+Further sections (models, languages, translation, queue, monitoring, API, privacy, settings) share this shell. There is no transcript history page.
 
 ## Phase 2 notes
 
