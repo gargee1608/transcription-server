@@ -21,8 +21,9 @@ npm run build
 
 - Dashboard — sample counters, host status, charts, and the current queue window
 - Transcription — local file name preview, demo timer, and a static sample result
+- AI Models — Faster-Whisper catalogue cards, default selection, and session-only configuration
 
-Further sections (models, languages, translation, queue, monitoring, API, privacy, settings) share this shell. There is no transcript history page.
+Further sections (languages, translation, queue, monitoring, API, privacy, settings) share this shell. There is no transcript history page.
 
 ## Phase 2 notes
 

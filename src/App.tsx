@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AppShell } from './components/layout/AppShell.tsx'
 import { ToastProvider } from './components/ui/Toast.tsx'
 import { DashboardPage } from './pages/DashboardPage.tsx'
+import { ModelsPage } from './pages/ModelsPage.tsx'
 import { TranscriptionPage } from './pages/TranscriptionPage.tsx'
 import { DemoProvider } from './state/DemoStore.tsx'
 
@@ -14,6 +15,7 @@ export default function App() {
             <Route element={<AppShell />}>
               <Route index element={<DashboardPage />} />
               <Route path="transcription" element={<TranscriptionPage />} />
+              <Route path="models" element={<ModelsPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
