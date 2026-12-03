@@ -3,6 +3,7 @@ import { AppShell } from './components/layout/AppShell.tsx'
 import { ToastProvider } from './components/ui/Toast.tsx'
 import { DashboardPage } from './pages/DashboardPage.tsx'
 import { LanguagesPage } from './pages/LanguagesPage.tsx'
+import { MonitoringPage } from './pages/MonitoringPage.tsx'
 import { QueuePage } from './pages/QueuePage.tsx'
 import { TranslationPage } from './pages/TranslationPage.tsx'
 import { ModelsPage } from './pages/ModelsPage.tsx'
@@ -22,6 +23,7 @@ export default function App() {
               <Route path="languages" element={<LanguagesPage />} />
               <Route path="translation" element={<TranslationPage />} />
               <Route path="queue" element={<QueuePage />} />
+              <Route path="monitoring" element={<MonitoringPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
