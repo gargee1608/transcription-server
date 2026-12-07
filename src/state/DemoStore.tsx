@@ -6,6 +6,7 @@ import {
   INITIAL_LANGUAGES,
   INITIAL_MODELS,
   INITIAL_SETTINGS,
+  PASSAGES,
 } from '../data/sampleData.ts'
 import type {
   AiModel,
@@ -15,6 +16,16 @@ import type {
   QueueJob,
   ServerSettings,
 } from '../data/sampleData.ts'
+import {
+  INITIAL_DEFAULT_PROVIDER,
+  INITIAL_TRANSLATION_REQUESTS,
+  resolveProvider,
+} from '../data/providers.ts'
+import type {
+  ConcreteProviderId,
+  ProviderChoice,
+  TranslationRequest,
+} from '../data/providers.ts'
 
 type DemoStore = {
   settings: ServerSettings
@@ -24,6 +35,17 @@ type DemoStore = {
   apiKey: string
   apiLimits: ApiLimits
   defaultModel: AiModel
+  defaultProviderId: ConcreteProviderId
+  translationRequests: TranslationRequest[]
+  saveDefaultProvider: (id: ConcreteProviderId) => 'ok' | 'unavailable'
+  submitTranslationRequest: (input: {
+    audioName: string
+    choice: ProviderChoice
+    sourceCode: string
+    sourceLanguage: string
+    targetCode: string
+    targetLanguage: string
+  }) => TranslationRequest
   patchSettings: (partial: Partial<ServerSettings>) => void
   commitSettings: (next: ServerSettings) => void
   setDefaultModel: (id: string) => 'ok' | 'missing' | 'disabled'
@@ -50,6 +72,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   const [jobs, setJobs] = useState<QueueJob[]>(() => INITIAL_JOBS.map((job) => ({ ...job })))
   const [apiKey, setApiKey] = useState(INITIAL_API_KEY)
   const [apiLimits, setApiLimits] = useState<ApiLimits>(INITIAL_API_LIMITS)
+  const [defaultProviderId, setDefaultProviderId] = useState<ConcreteProviderId>(INITIAL_DEFAULT_PROVIDER)
+  const [translationRequests, setTranslationRequests] = useState<TranslationRequest[]>(() =>
+    INITIAL_TRANSLATION_REQUESTS.map((request) => ({ ...request })),
+  )
 
   const defaultModel = models.find((model) => model.isDefault) ?? models[0]
 
@@ -61,6 +87,38 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     apiKey,
     apiLimits,
     defaultModel,
+    defaultProviderId,
+    translationRequests,
+    saveDefaultProvider(id) {
+      const resolved = resolveProvider(id, id)
+      if (resolved.error || !resolved.actual) return 'unavailable'
+      setDefaultProviderId(id)
+      return 'ok'
+    },
+    submitTranslationRequest(input) {
+      const resolved = resolveProvider(input.choice, defaultProviderId)
+      const sourceText = PASSAGES[input.sourceCode] ?? PASSAGES.en ?? ''
+      const targetText =
+        input.sourceCode === input.targetCode ? null : (PASSAGES[input.targetCode] ?? PASSAGES.en ?? null)
+      const request: TranslationRequest = {
+        id: `CTS-${19100 + Math.floor(Math.random() * 800)}`,
+        audioName: input.audioName,
+        selectedProvider: input.choice,
+        actualProvider: resolved.actual,
+        sourceLanguage: input.sourceLanguage,
+        targetLanguage: input.targetLanguage,
+        sourceCode: input.sourceCode,
+        targetCode: input.targetCode,
+        status: resolved.error ? 'Failed' : 'Completed',
+        processingTime: resolved.error ? '0.2 s' : '4.6 s',
+        requestedAt: '7 Dec 2026, 07:52',
+        transcript: resolved.error ? null : sourceText,
+        translation: resolved.error ? null : targetText,
+        error: resolved.error,
+      }
+      setTranslationRequests((current) => [request, ...current])
+      return request
+    },
     patchSettings(partial) {
       setSettings((current) => ({ ...current, ...partial }))
     },

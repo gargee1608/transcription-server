@@ -10,6 +10,8 @@ import { MonitoringPage } from './pages/MonitoringPage.tsx'
 import { QueuePage } from './pages/QueuePage.tsx'
 import { TranslationPage } from './pages/TranslationPage.tsx'
 import { ModelsPage } from './pages/ModelsPage.tsx'
+import { NewRequestPage } from './pages/NewRequestPage.tsx'
+import { RequestHistoryPage } from './pages/RequestHistoryPage.tsx'
 import { TranscriptionPage } from './pages/TranscriptionPage.tsx'
 import { DemoProvider } from './state/DemoStore.tsx'
 
@@ -22,6 +24,8 @@ export default function App() {
             <Route element={<AppShell />}>
               <Route index element={<DashboardPage />} />
               <Route path="transcription" element={<TranscriptionPage />} />
+              <Route path="requests/new" element={<NewRequestPage />} />
+              <Route path="requests" element={<RequestHistoryPage />} />
               <Route path="models" element={<ModelsPage />} />
               <Route path="languages" element={<LanguagesPage />} />
               <Route path="translation" element={<TranslationPage />} />

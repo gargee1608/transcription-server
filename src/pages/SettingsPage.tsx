@@ -11,6 +11,7 @@ import { Select } from '../components/ui/Select.tsx'
 import { TextField } from '../components/ui/TextField.tsx'
 import { Toggle } from '../components/ui/Toggle.tsx'
 import { cn } from '../lib/cn.ts'
+import { DefaultProviderSection } from '../components/settings/DefaultProviderSection.tsx'
 
 type FieldErrors = Partial<Record<'serverName' | 'serverAddress' | 'serverPort' | 'maxConcurrent', string>>
 
@@ -103,6 +104,8 @@ export function SettingsPage() {
           </>
         }
       />
+
+      <DefaultProviderSection />
 
       <div className="grid gap-4 xl:grid-cols-2">
         <SectionCard title="Server identity" description="Shown in the top bar after you save.">
@@ -212,7 +215,7 @@ export function SettingsPage() {
           <div className="space-y-4">
             <Toggle checked={draft.audioStorage} onChange={(audioStorage) => patch('audioStorage', audioStorage)} label="Audio storage" description="Off in the sample policy." />
             <Toggle checked={draft.transcriptStorage} onChange={(transcriptStorage) => patch('transcriptStorage', transcriptStorage)} label="Transcript storage" description="Off in the sample policy." />
-            <Toggle checked={draft.permanentHistory} onChange={(permanentHistory) => patch('permanentHistory', permanentHistory)} label="Permanent history" description="Off. There is no history page." />
+            <Toggle checked={draft.permanentHistory} onChange={(permanentHistory) => patch('permanentHistory', permanentHistory)} label="Permanent history" description="Off. Request history in this session is temporary and is not kept." />
             <Toggle checked={draft.tempCleanup} onChange={(tempCleanup) => patch('tempCleanup', tempCleanup)} label="Temporary file cleanup" description="On in the sample policy." />
             <Toggle checked={draft.contentLogging} onChange={(contentLogging) => patch('contentLogging', contentLogging)} label="Content logging" description="Off in the sample policy." />
           </div>

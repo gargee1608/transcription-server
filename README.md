@@ -21,6 +21,8 @@ npm run build
 
 - Dashboard — sample counters, host status, charts, and the current queue window
 - Transcription — local file name preview, demo timer, and a static sample result
+- New translation request — provider cards, automatic default routing, and a sample result
+- Request history — session-only sample requests and their text. Not a permanent store
 - AI Models — Faster-Whisper catalogue cards, default selection, and session-only configuration
 - Language management — searchable catalogue with availability filters and enable switches
 - Translation settings — default languages, display toggles, and a static side-by-side preview
@@ -28,9 +30,9 @@ npm run build
 - Server monitoring — sample gauges, time series, and a health checklist
 - API management — planned endpoint, sample key, limits, and documentation snippets
 - Privacy and security — no-storage policy and session-only switches
-- Settings — server identity, defaults, processing preferences, and save / reset
+- Settings — server identity, the default translation provider, processing preferences, and save / reset
 
-There is no transcript history page.
+Request history is sample data for the current browser session. Audio and transcripts are not permanently stored.
 
 ## Phase 2 notes
 
@@ -40,6 +42,7 @@ Swap points when a Faster-Whisper service exists:
 
 - `src/data/sampleData.ts` — static catalogues (models, languages, queue, telemetry, passages).
 - `src/services/transcriptionService.ts` — `runDemoTranscription()` is the only call the Transcription screen will make. Replace it with a client that posts audio and returns the same `TranscriptionResult` shape.
-- `src/state/DemoStore.tsx` — session state for toggles, settings, and the sample queue. A later API can hydrate this store; pages should not need to change.
+- `src/data/providers.ts` — provider catalogue and the rules that map a request onto Whisper Local, ElevenLabs, or the Private API.
+- `src/state/DemoStore.tsx` — session state for toggles, settings, the sample queue, the default provider, and request history.
 
-Do not add a transcript history view. Audio and generated text are processed temporarily and are not permanently stored.
+Request history must stay temporary. Do not turn it into a permanent transcript store. Audio and generated text are processed temporarily and are not permanently stored.
